@@ -56,7 +56,9 @@ General → Buttons exports `omni-settings.json` (`version: 1`, `buttons` array)
 
 Settings → Clipboard → Rows offers 10 (default), 15 or 20. The preference persists locally, never the clips. Reducing the limit discards the oldest entries immediately. With three button rows the automatic window height is 427, 533 or 639 logical pixels, capped to the available screen height. After a manual resize, Omni remembers the normal window width and height in logical pixels across restarts. Additional rows scroll within that size. Settings and maximized or minimized windows leave the saved size intact.
 
-Settings → Buttons starts empty. Use + to add or select an existing button to edit/delete. Text, a built-in icon, an imported image, or text plus either graphic are supported. Saved buttons and resized PNG icons live in local storage (`omni.buttons`). Commands are plain text, not a secret store. The browser preview edits but never launches actions.
+Settings → Buttons starts empty. Use + to add a button or select one to edit or delete it. Choose a caption, a built-in icon, an imported image or a caption with either graphic. Saved buttons and resized PNG icons live in local storage (`omni.buttons`). Commands are plain text. The browser preview edits buttons but never launches actions.
+
+Omni converts images chosen in the editor to PNG icons up to 96 × 96 pixels. It rejects settings imports with invalid or oversized icons. If a previously saved icon cannot be displayed, the button shows `?`. Choose a replacement in Settings → Buttons.
 
 Icon search works offline across the original 12 inline SVGs and 2,199 Lucide icons. Enter selects the first match. [lucide.js](../ui/lucide.js) bundles `lucide-static` 1.94.0 icon nodes, tags and license. Original names retain their casing. Lucide uses lowercase names.
 

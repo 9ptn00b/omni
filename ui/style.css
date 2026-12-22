@@ -501,7 +501,7 @@ section button:hover { border-color: var(--accent); }
 #shortcuts:empty { display: none; }
 section button { grid-template-columns: minmax(0, 1fr); padding: 2px; }
 section button span { font-size: clamp(9px, 18cqi, 12px); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-section img, #icons img { width: 22px; height: 22px; object-fit: contain; }
+section canvas, #icons canvas { width: 22px; height: 22px; object-fit: contain; }
 section [aria-pressed="true"], #icons [aria-pressed="true"] { border-color: var(--accent); background: var(--hover); }
 #button-grid { max-width: 320px; }
 #add-button { border-style: dashed; color: var(--accent); font-size: 21px; }

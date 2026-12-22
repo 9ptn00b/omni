@@ -26,7 +26,7 @@ A portable Windows x64 tray app for clipboard history, shortcuts, snippets, Viku
 | Feature | How it works |
 | --- | --- |
 | Clipboard | Keep 10, 15 or 20 recent entries in memory, edit text inline and copy images at full resolution. |
-| Buttons | Launch links, programs, PowerShell scripts and commands from a four-column grid. Elevation is opt-in per button. |
+| Buttons | Launch links, programs, PowerShell scripts and commands from a four-column grid. Elevation is opt-in per button. Omni checks saved and imported PNG icons before displaying them. |
 | Snippets | Save reusable text. Open the bookmark and choose a snippet or press 1–9 to copy it. |
 | Hotkeys | Use F13–F24 alone or a supported key with one to three modifiers. Configure show/hide, snippets, tasks and push-to-talk. |
 | Appearance | Choose from 20 themes. Edit eight colors per theme, see a live sample and reset individual themes. |

@@ -25,11 +25,38 @@
   let icon = "";
   let image = "";
 
+  const iconLimit = 96;
+  async function decodeIcon(src) {
+    const prefix = "data:image/png;base64,";
+    if (typeof src !== "string" || !src.startsWith(prefix)) throw new Error("Invalid PNG");
+    const data = atob(src.slice(prefix.length));
+    // Check the PNG signature and IHDR dimensions before allocating a bitmap.
+    if (data.length < 33 || !data.startsWith("\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR")) {
+      throw new Error("Invalid PNG");
+    }
+    const bytes = Uint8Array.from(data, c => c.charCodeAt(0));
+    const header = new DataView(bytes.buffer);
+    const width = header.getUint32(16);
+    const height = header.getUint32(20);
+    if (!width || !height || width > iconLimit || height > iconLimit) {
+      throw new Error("Invalid icon dimensions");
+    }
+    return createImageBitmap(new Blob([bytes], { type: "image/png" }));
+  }
+
   function picture(src) {
-    const img = document.createElement("img");
-    img.alt = "";
-    img.src = src;
-    return img;
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden", "true");
+    decodeIcon(src).then(bitmap => {
+      try {
+        canvas.width = bitmap.width;
+        canvas.height = bitmap.height;
+        canvas.getContext("2d").drawImage(bitmap, 0, 0);
+      } finally {
+        bitmap.close();
+      }
+    }).catch(() => canvas.replaceWith("?"));
+    return canvas;
   }
 
   function control(name, onClick) {
@@ -156,7 +183,7 @@
     try {
       const bitmap = await createImageBitmap(file);
       const canvas = document.createElement("canvas");
-      const scale = Math.min(1, 96 / Math.max(bitmap.width, bitmap.height));
+      const scale = Math.min(1, iconLimit / Math.max(bitmap.width, bitmap.height));
       canvas.width = Math.max(1, Math.round(bitmap.width * scale));
       canvas.height = Math.max(1, Math.round(bitmap.height * scale));
       canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
@@ -286,14 +313,7 @@
         (icon && !symbols.has(icon) && !Object.hasOwn(lucideIcons, icon))) {
       throw new Error("Invalid button");
     }
-    if (image) {
-      if (!/^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]*={0,2}$/.test(image)) {
-        throw new Error("Invalid PNG");
-      }
-      const img = picture(image);
-      await img.decode();
-      if (img.naturalWidth > 96 || img.naturalHeight > 96) throw new Error("Oversized icon");
-    }
+    if (image) (await decodeIcon(image)).close();
     return { caption, icon, image, kind, target, admin };
   }
   picker.addEventListener("change", async () => {
