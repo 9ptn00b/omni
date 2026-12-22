@@ -6,13 +6,13 @@ A portable Windows x64 tray app for clipboard history, shortcuts, snippets, Viku
 
 ## Run Omni
 
-**Omni 0.1.0 is unsigned.** Windows may show a [SmartScreen warning](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation) or list the publisher as unknown.
+**Omni 0.1.1 is unsigned.** Windows may show a [SmartScreen warning](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation) or list the publisher as unknown.
 
-1. Download `Omni-0.1.0-windows-x64.zip` and its `.sha256` file from [GitHub Releases](https://github.com/9ptn00b/omni/releases). The portable ZIP includes the speech runtime. GitHub’s source archives omit the executable and DLLs.
+1. Download `Omni-0.1.1-windows-x64.zip` and its `.sha256` file from [GitHub Releases](https://github.com/9ptn00b/omni/releases). The portable ZIP includes the speech runtime. GitHub’s source archives omit the executable and DLLs.
 2. In PowerShell, open the download folder and run the command below. Compare the **Hash** value with the first string in the `.sha256` file, ignoring capitalization. If they differ, discard the ZIP.
 
    ```powershell
-   Get-FileHash -Algorithm SHA256 .\Omni-0.1.0-windows-x64.zip
+   Get-FileHash -Algorithm SHA256 .\Omni-0.1.1-windows-x64.zip
    ```
 
 3. Extract the entire ZIP into a folder you control. Keep `runtime` next to `omni.exe`. Windows needs the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).

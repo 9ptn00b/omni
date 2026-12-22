@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — 2026-12-22
+
+- Omni validates saved and imported shortcut icons as PNGs up to 96 × 96 pixels and displays only decoded pixels.
+- If a saved icon cannot be displayed, its button shows `?` and remains editable in Settings → Buttons.
+
 ## 0.1.0 — 2026-12-22
 
 First portable release for Windows x64.
