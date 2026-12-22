@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 912 352" font-family="Segoe UI, Arial, sans-serif"><title>Omni dashboard illustration with sample clipboard entries and shortcuts</title>
+<defs>
+      <path id="terminal" d="m4 5 7 7-7 7m9 0h7"/>
+      <path id="link" d="m10 14 4-4m-6 1-2 2a4.24 4.24 0 0 0 6 6l2-2m-4-10 2-2a4.24 4.24 0 0 1 6 6l-2 2"/>
+      <path id="code" d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/>
+      <path id="text" d="M4 5h16M4 12h16M4 19h10"/>
+      <path id="folder" d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z"/>
+      <g id="panel" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(10 4) scale(0.92)" fill="var(--accent)" stroke="none">
+        <path d="M1 20 9 4h6L7 20zm9 0 8-16h5l-8 16z"/>
+      </g>
+<g transform="translate(133 7) scale(0.71)" fill="none" stroke="currentColor"><path d="M5 3h14v18l-7-5-7 5Z M9 8h6 M9 11h4"/></g>
+<g transform="translate(158 7) scale(0.71)" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m7 12 3 3 7-7"/></g>
+<g transform="translate(183 7) scale(0.71)" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3.5"/><path d="M10 2h4l.8 2.7 2 .9 2.5-1.1 2 3.5-2 2v4l2 2-2 3.5-2.5-1.1-2 .9L14 22h-4l-.8-2.7-2-.9-2.5 1.1-2-3.5 2-2v-4l-2-2 2-3.5 2.5 1.1 2-.9Z"/></g>
+<g transform="translate(208 7) scale(0.71)" fill="none" stroke="currentColor"><path d="M4 12h16"/></g>
+<g transform="translate(233 7) scale(0.71)" fill="none" stroke="currentColor"><rect x="5" y="5" width="14" height="14" rx="1"/></g>
+<g transform="translate(258 7) scale(0.71)" fill="none" stroke="currentColor"><path d="m5 5 14 14M19 5 5 19"/></g>
+<use xlink:href="#terminal" transform="translate(21 33) scale(.7)" fill="none" stroke="inherit"/><text x="50" y="45" font-size="10.7" stroke="none">cargo build --release</text><text x="236" y="45" fill="currentColor" opacity=".8" font-size="7" stroke="none">11:58</text>
+<use xlink:href="#link" transform="translate(21 54.2) scale(.7)" fill="none" stroke="currentColor"/><text x="50" y="66.2" font-size="10.7" stroke="none">https://v2.tauri.app/</text><text x="236" y="66.2" fill="currentColor" opacity=".8" font-size="7" stroke="none">11:55</text>
+<use xlink:href="#text" transform="translate(21 75.4) scale(.7)" fill="none" stroke="currentColor"/><text x="50" y="87.4" font-size="10.7" stroke="none">Follow up on the pull request</text><text x="236" y="87.4" fill="currentColor" opacity=".8" font-size="7" stroke="none">11:52</text>
+<use xlink:href="#folder" transform="translate(21 96.6) scale(.7)" fill="none" stroke="currentColor"/><text x="50" y="108.6" font-size="10.7" stroke="none">C:\Projects\Example</text><text x="236" y="108.6" fill="currentColor" opacity=".8" font-size="7" stroke="none">11:49</text>
+<use xlink:href="#code" transform="translate(21 117.80000000000001) scale(.7)" fill="none" stroke="currentColor"/><text x="50" y="129.8" font-size="10.7" stroke="none">let window = app.get_window();</text><text x="236" y="129.8" fill="currentColor" opacity=".8" font-size="7" stroke="none">11:46</text>
+<use xlink:href="#terminal" transform="translate(21 139) scale(.7)" fill="none" stroke="currentColor"/><text x="50" y="151" font-size="10.7" stroke="none">git switch -c feature/search</text><text x="236" y="151" fill="currentColor" opacity=".8" font-size="7" stroke="none">11:43</text>
+<use xlink:href="#link" transform="translate(21 160.2) scale(.7)" fill="none" stroke="currentColor"/><text x="50" y="172.2" font-size="10.7" stroke="none">http://localhost:1420</text><text x="236" y="172.2" fill="currentColor" opacity=".8" font-size="7" stroke="none">11:40</text>
+<use xlink:href="#text" transform="translate(21 181.4) scale(.7)" fill="none" stroke="currentColor"/><text x="50" y="193.4" font-size="10.7" stroke="none">Review keyboard shortcuts</text><text x="236" y="193.4" fill="currentColor" opacity=".8" font-size="7" stroke="none">11:37</text>
+<use xlink:href="#code" transform="translate(21 202.6) scale(.7)" fill="none" stroke="currentColor"/><text x="50" y="214.6" font-size="10.7" stroke="none">SELECT * FROM clips LIMIT 10;</text><text x="236" y="214.6" fill="currentColor" opacity=".8" font-size="7" stroke="none">11:34</text>
+<use xlink:href="#text" transform="translate(21 223.79999999999998) scale(.7)" fill="none" stroke="currentColor"/><text x="50" y="235.79999999999998" font-size="10.7" stroke="none">Release notes</text><text x="236" y="235.79999999999998" fill="currentColor" opacity=".8" font-size="7" stroke="none">11:31</text>
+</g></defs>
+<g transform="translate(17 10)"><radialGradient id="wash0" cx="0" cy="0" r=".88"><stop stop-color="#19381e"/><stop offset="1" stop-color="#0a1a0f"/></radialGradient><rect x=".5" y=".5" width="277" height="311" rx="10" fill="url(#wash0)" stroke="#53dd48" stroke-opacity=".6"/>
+<path stroke="#b3d8bc" opacity=".16" d="M1 31.5H277"/>
+<path stroke="#b3d8bc" opacity=".16" d="M14 52.7H264"/>
+<path stroke="#b3d8bc" opacity=".16" d="M14 73.9H264"/>
+<path stroke="#b3d8bc" opacity=".16" d="M14 95.1H264"/>
+<path stroke="#b3d8bc" opacity=".16" d="M14 116.3H264"/>
+<path stroke="#b3d8bc" opacity=".16" d="M14 137.5H264"/>
+<path stroke="#b3d8bc" opacity=".16" d="M14 158.7H264"/>
+<path stroke="#b3d8bc" opacity=".16" d="M14 179.9H264"/>
+<path stroke="#b3d8bc" opacity=".16" d="M14 201.1H264"/>
+<path stroke="#b3d8bc" opacity=".16" d="M14 222.29999999999998H264"/>
+<use xlink:href="#panel" style="--accent:#53dd48" color="#9aac9f" fill="#eff5ed" stroke="#53dd48"/>
+<g transform="translate(14 251)"><rect width="56.5" height="48" rx="7" fill="#142b19" stroke="#b3d8bc" stroke-opacity=".16"/><use xlink:href="#terminal" transform="translate(17 5) scale(.92)" stroke="#53dd48" fill="none" stroke-width="1.7" stroke-linecap="round"/><text x="28" y="40" font-size="9" fill="#eff5ed" text-anchor="middle">Shell</text></g>
+<g transform="translate(78.5 251)"><rect width="56.5" height="48" rx="7" fill="#142b19" stroke="#b3d8bc" stroke-opacity=".16"/><use xlink:href="#code" transform="translate(17 5) scale(.92)" stroke="#53dd48" fill="none" stroke-width="1.7" stroke-linecap="round"/><text x="28" y="40" font-size="9" fill="#eff5ed" text-anchor="middle">Code</text></g>
+<g transform="translate(143 251)"><rect width="56.5" height="48" rx="7" fill="#142b19" stroke="#b3d8bc" stroke-opacity=".16"/><use xlink:href="#folder" transform="translate(17 5) scale(.92)" stroke="#53dd48" fill="none" stroke-width="1.7" stroke-linecap="round"/><text x="28" y="40" font-size="9" fill="#eff5ed" text-anchor="middle">Files</text></g>
+<g transform="translate(207.5 251)"><rect width="56.5" height="48" rx="7" fill="#142b19" stroke="#b3d8bc" stroke-opacity=".16"/><use xlink:href="#link" transform="translate(17 5) scale(.92)" stroke="#53dd48" fill="none" stroke-width="1.7" stroke-linecap="round"/><text x="28" y="40" font-size="9" fill="#eff5ed" text-anchor="middle">Links</text></g>
+<text x="139" y="336" font-size="13" fill="#818794" text-anchor="middle">Dark</text></g>
+<g transform="translate(317 10)"><radialGradient id="wash1" cx="0" cy="0" r=".88"><stop stop-color="#dce6fc"/><stop offset="1" stop-color="#f6f6f2"/></radialGradient><rect x=".5" y=".5" width="277" height="311" rx="10" fill="url(#wash1)" stroke="#2454c5" stroke-opacity=".6"/>
+<path stroke="#264b85" opacity=".16" d="M1 31.5H277"/>
+<path stroke="#264b85" opacity=".16" d="M14 52.7H264"/>
+<path stroke="#264b85" opacity=".16" d="M14 73.9H264"/>
+<path stroke="#264b85" opacity=".16" d="M14 95.1H264"/>
+<path stroke="#264b85" opacity=".16" d="M14 116.3H264"/>
+<path stroke="#264b85" opacity=".16" d="M14 137.5H264"/>
+<path stroke="#264b85" opacity=".16" d="M14 158.7H264"/>
+<path stroke="#264b85" opacity=".16" d="M14 179.9H264"/>
+<path stroke="#264b85" opacity=".16" d="M14 201.1H264"/>
+<path stroke="#264b85" opacity=".16" d="M14 222.29999999999998H264"/>
+<use xlink:href="#panel" style="--accent:#2454c5" color="#525f76" fill="#16223e" stroke="#2454c5"/>
+<g transform="translate(14 251)"><rect width="56.5" height="48" rx="7" fill="#e6ecf9" stroke="#264b85" stroke-opacity=".16"/><use xlink:href="#terminal" transform="translate(17 5) scale(.92)" stroke="#2454c5" fill="none" stroke-width="1.7" stroke-linecap="round"/><text x="28" y="40" font-size="9" fill="#16223e" text-anchor="middle">Shell</text></g>
+<g transform="translate(78.5 251)"><rect width="56.5" height="48" rx="7" fill="#e6ecf9" stroke="#264b85" stroke-opacity=".16"/><use xlink:href="#code" transform="translate(17 5) scale(.92)" stroke="#2454c5" fill="none" stroke-width="1.7" stroke-linecap="round"/><text x="28" y="40" font-size="9" fill="#16223e" text-anchor="middle">Code</text></g>
+<g transform="translate(143 251)"><rect width="56.5" height="48" rx="7" fill="#e6ecf9" stroke="#264b85" stroke-opacity=".16"/><use xlink:href="#folder" transform="translate(17 5) scale(.92)" stroke="#2454c5" fill="none" stroke-width="1.7" stroke-linecap="round"/><text x="28" y="40" font-size="9" fill="#16223e" text-anchor="middle">Files</text></g>
+<g transform="translate(207.5 251)"><rect width="56.5" height="48" rx="7" fill="#e6ecf9" stroke="#264b85" stroke-opacity=".16"/><use xlink:href="#link" transform="translate(17 5) scale(.92)" stroke="#2454c5" fill="none" stroke-width="1.7" stroke-linecap="round"/><text x="28" y="40" font-size="9" fill="#16223e" text-anchor="middle">Links</text></g>
+<text x="139" y="336" font-size="13" fill="#818794" text-anchor="middle">Porcelain</text></g>
+<g transform="translate(617 10)"><radialGradient id="wash2" cx="0" cy="0" r=".88"><stop stop-color="#241647"/><stop offset="1" stop-color="#090910"/></radialGradient><rect x=".5" y=".5" width="277" height="311" rx="10" fill="url(#wash2)" stroke="#996bff" stroke-opacity=".6"/>
+<path stroke="#c7baff" opacity=".16" d="M1 31.5H277"/>
+<path stroke="#c7baff" opacity=".16" d="M14 52.7H264"/>
+<path stroke="#c7baff" opacity=".16" d="M14 73.9H264"/>
+<path stroke="#c7baff" opacity=".16" d="M14 95.1H264"/>
+<path stroke="#c7baff" opacity=".16" d="M14 116.3H264"/>
+<path stroke="#c7baff" opacity=".16" d="M14 137.5H264"/>
+<path stroke="#c7baff" opacity=".16" d="M14 158.7H264"/>
+<path stroke="#c7baff" opacity=".16" d="M14 179.9H264"/>
+<path stroke="#c7baff" opacity=".16" d="M14 201.1H264"/>
+<path stroke="#c7baff" opacity=".16" d="M14 222.29999999999998H264"/>
+<use xlink:href="#panel" style="--accent:#996bff" color="#afa8c7" fill="#f5f1ff" stroke="#996bff"/>
+<g transform="translate(14 251)"><rect width="56.5" height="48" rx="7" fill="#1b162d" stroke="#c7baff" stroke-opacity=".16"/><use xlink:href="#terminal" transform="translate(17 5) scale(.92)" stroke="#996bff" fill="none" stroke-width="1.7" stroke-linecap="round"/><text x="28" y="40" font-size="9" fill="#f5f1ff" text-anchor="middle">Shell</text></g>
+<g transform="translate(78.5 251)"><rect width="56.5" height="48" rx="7" fill="#1b162d" stroke="#c7baff" stroke-opacity=".16"/><use xlink:href="#code" transform="translate(17 5) scale(.92)" stroke="#996bff" fill="none" stroke-width="1.7" stroke-linecap="round"/><text x="28" y="40" font-size="9" fill="#f5f1ff" text-anchor="middle">Code</text></g>
+<g transform="translate(143 251)"><rect width="56.5" height="48" rx="7" fill="#1b162d" stroke="#c7baff" stroke-opacity=".16"/><use xlink:href="#folder" transform="translate(17 5) scale(.92)" stroke="#996bff" fill="none" stroke-width="1.7" stroke-linecap="round"/><text x="28" y="40" font-size="9" fill="#f5f1ff" text-anchor="middle">Files</text></g>
+<g transform="translate(207.5 251)"><rect width="56.5" height="48" rx="7" fill="#1b162d" stroke="#c7baff" stroke-opacity=".16"/><use xlink:href="#link" transform="translate(17 5) scale(.92)" stroke="#996bff" fill="none" stroke-width="1.7" stroke-linecap="round"/><text x="28" y="40" font-size="9" fill="#f5f1ff" text-anchor="middle">Links</text></g>
+<text x="139" y="336" font-size="13" fill="#818794" text-anchor="middle">Laser</text></g>
+</svg>

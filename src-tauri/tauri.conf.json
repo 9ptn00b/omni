@@ -1,0 +1,51 @@
+{
+  "productName": "Omni",
+  "version": "0.1.0",
+  "identifier": "dev.omni.desktop",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{
+      "label": "main",
+      "visible": false,
+      "title": "Omni",
+      "width": 280,
+      "height": 427,
+      "minWidth": 280,
+      "minHeight": 240,
+      "center": true,
+      "alwaysOnTop": true,
+      "decorations": false,
+      "transparent": true,
+      "shadow": false
+    }],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'",
+      "capabilities": [{
+        "identifier": "main-window",
+        "windows": ["main"],
+        "permissions": [
+          "autostart:allow-is-enabled",
+          "autostart:allow-enable",
+          "autostart:allow-disable",
+          "core:window:allow-start-dragging",
+          "core:window:allow-internal-toggle-maximize",
+          "core:window:allow-maximize",
+          "core:window:allow-unmaximize",
+          "core:window:allow-is-maximized",
+          "core:window:allow-is-minimized",
+          "core:window:allow-inner-size",
+          "core:window:allow-scale-factor",
+          "core:window:allow-set-always-on-top",
+          "core:window:allow-set-size",
+          "core:window:allow-set-position",
+          "core:window:allow-minimize",
+          "core:window:allow-show",
+          "core:window:allow-set-focus",
+          "core:window:allow-hide"
+        ]
+      }]
+    }
+  },
+  "bundle": { "icon": ["icons/icon.ico"] }
+}

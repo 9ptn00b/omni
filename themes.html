@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omni / Themes 08</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #151618;
+      color: #e7e7ea;
+      font: 14px "Segoe UI", sans-serif;
+      display: grid;
+      min-height: 100dvh;
+      place-content: center;
+      padding: 18px 10px;
+      gap: 24px 16px;
+      grid-template-columns: repeat(4, 280px);
+    }
+    @media (max-width: 1200px) { body { grid-template-columns: repeat(2, 280px); } }
+    @media (max-width: 610px) { body { grid-template-columns: min(280px, 94vw); } }
+    figure { margin: 0; }
+    figcaption { display: flex; align-items: center; gap: 10px; margin: 0 4px 10px; font-weight: 600; }
+    span { font: 12px Consolas, monospace; color: #a6a7ad; }
+    i { width: 11px; height: 11px; border-radius: 50%; margin-left: auto; }
+    iframe { border: 0; display: block; width: 100%; height: 437px; }
+  </style>
+</head>
+<body>
+  <script>
+    // Name, scheme, base, glow, ink, muted, accent, divider, tile, hover.
+    const candidates = [
+      ["Blueprint", "dark", "183e94", "2353ab", "f2f8ff", "bfd9ff", "fff5c5", "bbdbff55", "102e70", "ffffff18"],
+      ["E-Ink", "light", "deded7", "f3f2ea", "212422", "525650", "141714", "25282349", "f7f6f0", "15181512"],
+      ["Lagoon", "dark", "114343", "235953", "fff5df", "bbdacf", "ffbba4", "e7e8bb38", "153235", "ffd5ab21"],
+      ["Bakelite", "light", "efaa7f", "ffda98", "331d36", "603744", "541c48", "57253e47", "ffd6ad", "611a3a18"]
+    ];
+    for (const [index, [name, ...palette]] of candidates.entries()) {
+      const figure = document.createElement("figure");
+      const label = document.createElement("figcaption");
+      const number = document.createElement("span");
+      number.textContent = String(index + 29).padStart(2, "0");
+      const dot = document.createElement("i");
+      dot.style.background = `#${palette[5]}`;
+      label.append(number, name, dot);
+      const frame = document.createElement("iframe");
+      frame.setAttribute("aria-hidden", "true");
+      frame.title = name;
+      frame.src = `ui/index.html?palette=${palette.join(",")}`;
+      figure.append(label, frame);
+      document.body.append(figure);
+    }
+  </script>
+</body>
+</html>

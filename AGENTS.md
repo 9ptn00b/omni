@@ -1,0 +1,31 @@
+# Omni: instructions for development agents
+
+Read [README.md](./README.md) before changing the project. It is the handoff for a fresh session, not a backlog of requests. These instructions apply to Omni, not the user's other projects.
+
+## How to work with the user
+
+- Omni is a compact Windows tray assistant for busy developers. The goal is to replace several utilities without adding cognitive load.
+- Build incrementally. If asked for ideas, a walkthrough or a restatement, discuss first and wait for approval. Clarify consequential choices; don't reopen settled decisions. For a specific approved change, implement it without unrelated improvements.
+- When the user requests browser-only UI iteration, isolate the changes from the native view and defer rebuilding and deploying until the user approves them.
+- When the user points to a reference app, inspect its relevant source and match the requested behavior, not necessarily its technology or entire feature set. Don't modify the reference project, inspect its secrets or depend on its installation.
+- Keep replies short. Say what changed, where to find it, what was actually checked and any limitations. After deploying, link the actual portable executable, not Cargo's intermediate output.
+- Maintain these two files as part of the change: feature behavior, defaults, dependencies, paths and known pitfalls in the README; durable workflow rules here. Don't rely on chat history or machine-specific agent memory.
+
+## Build and deployment
+
+1. Check the toolchain and read the ignored `deploy.local.toml` first. Use `.\deploy.ps1` from the repository root for configured development builds and `.\deploy.ps1 -Release` for requested release builds. Never commit personal paths. On a new machine ask once for the destination before configuring deployment. See [Build and deploy](./README.md#build-and-deploy).
+2. The user installs developer tools manually. Use a standard locked Cargo build when only compilation is requested. Give official download links and the necessary components if missing. Normal Cargo dependency resolution is fine. Do not install system tools, change policy, elevate or re-download existing speech assets by default. If admin steps are necessary, give the user the PowerShell commands to run.
+3. Before rebuilding, the user authorizes stopping the matching running Omni instance without asking. Identify it by exact executable path and stop only that PID. X hides to tray; it does not release the executable. Stopping clears RAM-only clips and unsent drafts. These permissions apply to this maintainer workflow only. Do not kill unrelated processes or change startup registration without a request.
+4. After code/UI changes, compile from the project root and deploy every successful build to the configured portable path. Preserve `runtime`, `models` and user data. Never copy a stale build after a failure. Verify the deployed binary matches the output. Documentation-only changes need no rebuild.
+5. **The user does functional testing unless explicitly requested for a particular issue.** Do not launch Omni, drive the browser/desktop, run tests, open the mic, modify the clipboard, send tasks, execute shortcuts or trigger UAC as routine validation. Formatting, syntax checks, compilation and file verification are fine. If explicitly asked to reproduce a native bug, verify the actual Windows behavior, not just the DOM. Keep executable checks under the configured build directory. Return to the no-testing default afterward.
+
+## Design and implementation
+
+- Preserve Rust + Tauri 2, the dependency-free HTML/CSS/JS frontend, and direct browser preview. No new framework or build system for a small tweak. Keep native actions in Rust and permissions narrow. Preserve the app identifier and existing preference keys; migrate saved data rather than wiping it.
+- **Minimal visible UI.** Short labels, recognizable icons, accessible names, compact themed controls. No onboarding, marketing, verbose help, redundant cards, decorative badges, explanatory storage paths or RAM/status rows. General is first and actionable. No global Database tab.
+- Protect the approved density, four-column button grid, subtle gradient border, responsive layout, scrolling and all 20 themes. Use CSS palette variables rather than hardcoded colors. Build Appearance samples from fixed placeholders only. Never mirror live clips, drafts or saved shortcuts into them. Keep actual images unmodified. Avoid leftover focus rings after successful actions while retaining intentional keyboard navigation.
+- Keep Tasks and Snippets inside Omni. Distinguish visible, maximized, minimized and tray-hidden states. Keep tray startup independent of Windows autostart registration and explicit reopen actions. Preserve manual window dimensions when Settings or other temporary states resize the window. Use Tauri to show/hide the main window, not raw Win32 `ShowWindow`. Keep hotkey validation consistent between the recorder and native registration. Preserve Esc, mouse Back, hotkey conflict handling, and the optional cursor placement with monitor work-area bounds.
+- Clipboard history must stay in RAM, start empty and never sync, export or execute. Keep clipboard reads and writes on the clipboard worker and await replies asynchronously. Preserve partial text selection, full-resolution images and successful-copy-only promotion. Never persist drafts, recordings or pasted task images by default.
+- Use Windows Credential Manager per user for connection secrets. No tokens in source, logs, local storage, examples, exports or handoff files. Only deliberately selected saved shortcuts may launch actions; never during import, editing or startup. Admin is per button through normal UAC.
+- Dictation is system-wide, local and offline. Keep downloads user-initiated, pinned to verified sizes and SHA-256 digests, and separate from activation. Never delete external model folders or the active model. Preserve focus, clipboard contents, opt-in mic use and non-activating indicators. Vikunja is the only current task processor. Never route tasks from an unsupported destination to Vikunja. Avoid duplicate creation on partial/uncertain sends.
+- Future ideas are not permission to implement them. Keep new functionality opt-in where appropriate and update the handoff when decisions change.

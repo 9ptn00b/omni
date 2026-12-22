@@ -1,0 +1,32 @@
+[package]
+name = "omni"
+version = "0.1.0"
+edition = "2021"
+description = "Windows tray assistant for clipboard history, shortcuts, snippets, tasks and offline dictation"
+license = "MIT"
+publish = false
+
+[build-dependencies]
+cc = "1"
+tauri-build = "2"
+
+[dependencies]
+bytes = "1"
+bzip2 = "0.6"
+tar = { version = "0.4", default-features = false }
+tempfile = "3"
+sha2 = "0.11"
+tokio = { version = "1", features = ["fs", "io-util", "sync", "macros"] }
+rfd = { version = "0.15", default-features = false }
+arboard = "3"
+base64 = "0.22"
+cpal = "0.16"
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+keyring = { version = "3", features = ["windows-native"] }
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "json", "multipart", "query"] }
+windows-sys = { version = "0.61", features = ["Win32_Graphics_Gdi", "Win32_Storage_FileSystem", "Win32_System_DataExchange", "Win32_System_SystemInformation", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+tauri = { version = "2", features = ["tray-icon", "custom-protocol"] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-autostart = "2"
