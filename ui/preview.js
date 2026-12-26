@@ -228,7 +228,9 @@ settings.addEventListener("click", async () => {
   }
 });
 preferences.addEventListener("close", () => settings.blur());
-document.querySelector("#back").addEventListener("click", () => preferences.close());
+for (const button of preferences.querySelectorAll("#back, #close-settings")) {
+  button.addEventListener("click", () => preferences.close());
+}
 preferences.addEventListener("mouseup", event => {
   if (event.button !== 3) return;
   event.preventDefault();

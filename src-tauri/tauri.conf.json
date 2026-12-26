@@ -1,6 +1,6 @@
 {
   "productName": "Omni",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "identifier": "dev.omni.desktop",
   "build": { "frontendDist": "../ui" },
   "app": {

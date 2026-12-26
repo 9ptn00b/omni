@@ -6,18 +6,18 @@ A portable Windows x64 tray app for clipboard history, shortcuts, snippets, Viku
 
 ## Run Omni
 
-**Omni 0.1.1 is unsigned.** Windows may show a [SmartScreen warning](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation) or list the publisher as unknown.
+**Omni 0.1.2 is unsigned.** Windows may show a [SmartScreen warning](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation) or list the publisher as unknown.
 
-1. Download `Omni-0.1.1-windows-x64.zip` and its `.sha256` file from [GitHub Releases](https://github.com/9ptn00b/omni/releases). The portable ZIP includes the speech runtime. GitHub’s source archives omit the executable and DLLs.
+1. Download `Omni-0.1.2-windows-x64.zip` and its `.sha256` file from [GitHub Releases](https://github.com/9ptn00b/omni/releases). The portable ZIP includes the speech runtime. GitHub’s source archives omit the executable and DLLs.
 2. In PowerShell, open the download folder and run the command below. Compare the **Hash** value with the first string in the `.sha256` file, ignoring capitalization. If they differ, discard the ZIP.
 
    ```powershell
-   Get-FileHash -Algorithm SHA256 .\Omni-0.1.1-windows-x64.zip
+   Get-FileHash -Algorithm SHA256 .\Omni-0.1.2-windows-x64.zip
    ```
 
 3. Extract the entire ZIP into a folder you control. Keep `runtime` next to `omni.exe`. Windows needs the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 4. Open `omni.exe`. Copy some text or an image to populate the empty list. Double-click a row to copy it again, or select part of a text clip.
-5. Open the gear to configure shortcuts, themes and global hotkeys. **X** hides Omni. Click its tray icon to reopen it, or right-click and choose **Quit** to exit.
+5. Open the gear to configure shortcuts, themes and global hotkeys. In Settings, **X** and **Back** return to the dashboard. On the dashboard, **X** hides Omni in the tray. Click its tray icon to reopen it, or right-click and choose **Quit** to exit.
 
 **Moving or upgrading?** Quit Omni first. Preserve your `models` directory and replace the executable and matching runtime together. If you move the executable, re-enable **Start with Windows** from its new location. Launching another copy while Omni is running reopens the existing instance.
 
@@ -41,6 +41,8 @@ A portable Windows x64 tray app for clipboard history, shortcuts, snippets, Viku
 - Dictation is off by default. Recognition runs locally. New installations open the microphone on demand. **Keep microphone active** is optional and discards idle audio. Model downloads contact GitHub only when you choose Download. Existing microphone preferences are preserved. Changing microphones reuses a loaded model.
 - Sending a task transmits the content and selected attachments to your configured Vikunja server. Connection credentials use Windows Credential Manager. After a partial or unconfirmed send, check Vikunja before retrying. Changing only surrounding whitespace in the title or description cannot resend the same draft.
 - Preferences, snippets and shortcut commands belong to the current Windows profile. Moving the folder to a new PC does not transfer them. **General → Buttons → Export** transfers buttons only. Review exported commands and paths before sharing or running them. Never put secrets in shortcut commands.
+
+Model downloads use the current archives at the official sherpa-onnx GitHub links. Omni trusts those HTTPS downloads without a fixed checksum. Older models with embedded weights still work. For a manual download, see [speech setup](docs/speech.md#manual-installation).
 
 ## Build and deploy
 

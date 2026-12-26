@@ -14,7 +14,7 @@ Omni recognizes links, file paths, commands and code locally to choose a row ico
 
 ## Settings and shortcuts
 
-The gear opens Settings maximized. Press Esc, click the top-left Back button or use your mouse’s Back button to return to the previous window size.
+The gear opens Settings maximized. Click **Back** at the top left or **X** at the top right to return to the previous window size. Esc and your mouse’s Back button work too.
 
 **General → Start with Windows** launches the current executable when you sign in. It defaults to off. If you move Omni, turn this setting off and back on from the new location.
 

@@ -18,6 +18,9 @@ const FILES: [&str; 4] = [
     "tokens.txt",
 ];
 
+// Older Parakeet exports embed these weights in the encoder itself.
+const WEIGHTS: &str = "encoder.int8.weights";
+
 pub fn root() -> Result<PathBuf, String> {
     let mut root = std::env::current_exe().map_err(io_error)?;
     root.pop();
@@ -50,13 +53,17 @@ fn library() -> Result<PathBuf, String> {
 }
 
 fn model_size(path: &Path) -> Option<u64> {
-    FILES.iter().try_fold(0u64, |total, name| {
-        let file = path.join(name).metadata().ok()?;
-        if !file.is_file() || file.len() == 0 {
-            return None;
-        }
-        total.checked_add(file.len())
-    })
+    let weights = path.join(WEIGHTS).try_exists().ok()?.then_some(WEIGHTS);
+    FILES
+        .into_iter()
+        .chain(weights)
+        .try_fold(0u64, |total, name| {
+            let file = path.join(name).metadata().ok()?;
+            if !file.is_file() || file.len() == 0 {
+                return None;
+            }
+            total.checked_add(file.len())
+        })
 }
 
 #[derive(Serialize)]
@@ -188,7 +195,9 @@ pub fn remove(id: &str, selected: &str, running: Option<&str>) -> Result<(), Str
         let entry = entry.map_err(io_error)?;
         let name = entry.file_name();
         if !entry.file_type().map_err(io_error)?.is_file()
-            || !(name == "README.md" || FILES.contains(&name.to_string_lossy().as_ref()))
+            || !(name == "README.md"
+                || name == WEIGHTS
+                || FILES.contains(&name.to_string_lossy().as_ref()))
         {
             return Err("Folder contains extra files. Manage it in Explorer.".into());
         }

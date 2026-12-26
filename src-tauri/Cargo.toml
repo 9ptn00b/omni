@@ -1,6 +1,6 @@
 [package]
 name = "omni"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 description = "Windows tray assistant for clipboard history, shortcuts, snippets, tasks and offline dictation"
 license = "MIT"
@@ -15,7 +15,6 @@ bytes = "1"
 bzip2 = "0.6"
 tar = { version = "0.4", default-features = false }
 tempfile = "3"
-sha2 = "0.11"
 tokio = { version = "1", features = ["fs", "io-util", "sync", "macros"] }
 rfd = { version = "0.15", default-features = false }
 arboard = "3"

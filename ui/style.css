@@ -107,6 +107,7 @@ header button:hover, li:hover { background: var(--hover); color: var(--ink); }
 #preferences[open] { display: grid; }
 #preferences > header { grid-column: 1 / -1; padding-left: 8px; }
 #preferences strong { font-size: 15px; }
+#close-settings { margin-left: auto; }
 nav { border-right: 1px solid var(--line); padding: 16px 8px; overflow: auto; }
 nav button {
   display: flex;

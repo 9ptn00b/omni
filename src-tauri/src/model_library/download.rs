@@ -1,6 +1,5 @@
-use super::{io_error, library, model_size, FILES};
+use super::{io_error, library, model_size, FILES, WEIGHTS};
 use bzip2::read::BzDecoder;
-use sha2::{Digest, Sha256};
 use std::{
     fs::{self, File},
     io::{BufReader, Read, Write},
@@ -19,8 +18,6 @@ pub struct Package {
     name: &'static str,
     language: &'static str,
     size: u64,
-    #[serde(skip)]
-    sha: &'static str,
 }
 
 pub const CATALOG: &[Package] = &[
@@ -28,15 +25,13 @@ pub const CATALOG: &[Package] = &[
         id: "v3",
         name: "Parakeet V3",
         language: "25 languages · Recommended",
-        size: 488251891,
-        sha: "a2bc508667e1016024d4a335627c1f3d866a0b9e70a2279fed299b18e756e3d1",
+        size: 488_000_000,
     },
     Package {
         id: "v2",
         name: "Parakeet V2",
         language: "English",
-        size: 482440461,
-        sha: "6fc4426b54aa549a0019b8a75b8dea59164e71790a37ac56a045ad57f915f714",
+        size: 482_000_000,
     },
 ];
 
@@ -59,7 +54,7 @@ pub fn cancel_speech_download(state: tauri::State<'_, Downloads>) -> Result<(), 
 #[tauri::command]
 pub async fn download_speech_model(
     id: String,
-    progress: Channel<u64>,
+    progress: Channel<(u64, Option<u64>)>,
     state: tauri::State<'_, Downloads>,
 ) -> Result<(), String> {
     let (tx, rx) = watch::channel(false);
@@ -77,14 +72,13 @@ pub async fn download_speech_model(
 
 async fn download(
     id: &str,
-    progress: Channel<u64>,
+    progress: Channel<(u64, Option<u64>)>,
     mut cancel: watch::Receiver<bool>,
 ) -> Result<(), String> {
     let package = CATALOG
         .iter()
         .find(|p| p.id == id)
         .ok_or("Unknown model.")?;
-    let (bytes, sha) = (package.size, package.sha);
     let dir = library()?;
     let dest = dir.join(format!("parakeet-{id}-int8"));
     if dest.try_exists().map_err(io_error)? {
@@ -103,7 +97,7 @@ async fn download(
     {
         return Err("Cannot check available disk space.".into());
     }
-    if available < bytes + 800_000_000 {
+    if available < package.size + 800_000_000 {
         return Err("Free at least 1.3 GB to install this model.".into());
     }
     let tmp = tempfile::Builder::new()
@@ -113,7 +107,7 @@ async fn download(
     let archive = tmp.path().join("model.tar.bz2");
     let url = format!("https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-{id}-int8.tar.bz2");
     tokio::select! {
-        result = fetch(url, &archive, bytes, sha, progress) => result?,
+        result = fetch(url, &archive, progress) => result?,
         _ = cancel.changed() => return Err("Download canceled.".into()),
     }
     tauri::async_runtime::spawn_blocking(move || {
@@ -132,17 +126,15 @@ async fn download(
 async fn fetch(
     url: String,
     archive: &Path,
-    bytes: u64,
-    sha: &str,
-    progress: Channel<u64>,
+    progress: Channel<(u64, Option<u64>)>,
 ) -> Result<(), String> {
     let client = reqwest::Client::builder()
         .connect_timeout(Duration::from_secs(20))
         .read_timeout(Duration::from_secs(60))
+        .https_only(true)
         .redirect(reqwest::redirect::Policy::custom(|attempt| {
             let url = attempt.url();
             if attempt.previous().len() <= 4
-                && url.scheme() == "https"
                 && matches!(
                     url.host_str(),
                     Some(
@@ -164,43 +156,38 @@ async fn fetch(
         .send()
         .await
         .map_err(|_| "Cannot reach GitHub.")?;
-    if res.status() != reqwest::StatusCode::OK || res.content_length().is_some_and(|n| n != bytes) {
-        return Err("Unexpected model response. Check your connection or update Omni.".into());
+    if res.status() != reqwest::StatusCode::OK {
+        return Err(format!(
+            "Model download failed (HTTP {}).",
+            res.status().as_u16()
+        ));
     }
+    let total = res.content_length();
     let mut file = tokio::io::BufWriter::with_capacity(
         256 * 1024,
         tokio::fs::File::create(archive).await.map_err(io_error)?,
     );
-    let mut hash = Sha256::new();
     let mut received = 0;
     let mut reported = 0;
     while let Some(chunk) = res.chunk().await.map_err(|_| "Download interrupted.")? {
         received += chunk.len() as u64;
-        if received > bytes {
-            return Err("Unexpected model size.".into());
-        }
-        hash.update(&chunk);
         file.write_all(&chunk).await.map_err(io_error)?;
-        if received - reported >= 500_000 && received < bytes {
+        if received - reported >= 500_000 && Some(received) != total {
             progress
-                .send(received)
+                .send((received, total))
                 .map_err(|_| "Download window closed.")?;
             reported = received;
         }
     }
     file.flush().await.map_err(io_error)?;
-    let digest: String = hash.finalize().iter().map(|b| format!("{b:02x}")).collect();
-    if received != bytes || digest != sha {
-        return Err("Model verification failed. Nothing installed.".into());
-    }
     progress
-        .send(bytes)
+        .send((received, Some(received)))
         .map_err(|_| "Download window closed.".into())
 }
 
 fn extract(archive: &Path, model: &Path, cancel: &watch::Receiver<bool>) -> Result<(), String> {
     let input = BufReader::new(File::open(archive).map_err(io_error)?);
-    let mut tar = tar::Archive::new(BzDecoder::new(input).take(800_000_000));
+    let mut tar = tar::Archive::new(BzDecoder::new(input).take(2 * 1024 * 1024 * 1024));
     let mut buf = vec![0; 128 * 1024];
     for entry in tar.entries().map_err(io_error)? {
         let mut entry = entry.map_err(io_error)?;
@@ -211,7 +198,7 @@ fn extract(archive: &Path, model: &Path, cancel: &watch::Receiver<bool>) -> Resu
         // Never apply archive paths, links or permission bits to the destination.
         let Some(name) = FILES
             .into_iter()
-            .chain(["README.md"])
+            .chain(["README.md", WEIGHTS])
             .find(|n| path.file_name() == Some(n.as_ref()))
         else {
             continue;

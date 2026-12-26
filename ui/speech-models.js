@@ -75,7 +75,7 @@ function setupSpeechModels(form, selected) {
       const button = row.querySelector("button");
       row.querySelector("b").textContent = model.name;
       row.querySelector(".model-title span").textContent = active ? "Active" : item ? "Installed" : "";
-      const size = item ? mb(item.bytes) + " MB on disk" : mb(model.size) + " MB";
+      const size = item ? mb(item.bytes) + " MB on disk" : "~" + mb(model.size) + " MB";
       row.querySelector(".model-info").textContent = model.language + " · " + size;
       if (item) {
         const option = new Option(model.name + " · " + model.language.split(" · ")[0], item.folder);
@@ -128,6 +128,12 @@ function setupSpeechModels(form, selected) {
     if (!download) return;
     download.received = received;
     const { progress, size } = download;
+    if (!size) {
+      progress.querySelector("progress").removeAttribute("value");
+      progress.querySelector("span").textContent = received ? mb(received) + " MB" : "Connecting…";
+      progress.querySelector("span:last-child").textContent = "";
+      return;
+    }
     const percent = Math.floor(received * 100 / size);
     progress.querySelector("progress").value = percent;
     progress.querySelector("span").textContent = received === size ? "Installing…" :
@@ -138,14 +144,16 @@ function setupSpeechModels(form, selected) {
   async function start(model) {
     if (download) return;
     feedback.textContent = native ? "" : "Simulated download";
-    download = { ...model, received: 0 };
+    download = { ...model, size: native ? null : model.size, received: 0 };
     render();
     try {
       if (native) {
         const progress = new window.__TAURI__.core.Channel();
         const current = download;
-        progress.onmessage = bytes => {
-          if (current === download) updateProgress(bytes);
+        progress.onmessage = ([received, total]) => {
+          if (current !== download) return;
+          download.size = total;
+          updateProgress(received);
         };
         await invoke("download_speech_model", { id: model.id, progress });
       } else {
